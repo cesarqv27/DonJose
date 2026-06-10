@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Inicio — Tienda Don José{% endblock %}
+{% block content %}
+<div class="store-hero">
+  <div class="store-hero-text">
+    <h1>🏪 Tienda Don José</h1>
+    <p>Bienvenido, <strong>{{ session.user_nombre }}</strong>. Aquí tienes el resumen de hoy.</p>
+  </div>
+  <div class="store-tag">Abarrotes & más</div>
+</div>
+
+<div class="stats-grid">
+  <a href="{{ url_for('productos') }}" class="stat-card stat-amber">
+    <div class="stat-icon">📦</div>
+    <div class="stat-num">{{ stats.productos }}</div>
+    <div class="stat-label">Productos en tienda</div>
+  </a>
+  <a href="{{ url_for('servicios') }}" class="stat-card stat-green">
+    <div class="stat-icon">🛎️</div>
+    <div class="stat-num">{{ stats.servicios }}</div>
+    <div class="stat-label">Servicios ofrecidos</div>
+  </a>
+  <a href="{{ url_for('clientes') }}" class="stat-card stat-blue">
+    <div class="stat-icon">🤝</div>
+    <div class="stat-num">{{ stats.clientes }}</div>
+    <div class="stat-label">Clientes registrados</div>
+  </a>
+  <a href="{{ url_for('usuarios') }}" class="stat-card stat-red">
+    <div class="stat-icon">🔐</div>
+    <div class="stat-num">{{ stats.usuarios }}</div>
+    <div class="stat-label">Usuarios del sistema</div>
+  </a>
+</div>
+
+<div class="quick-actions">
+  <h2>Acciones rápidas</h2>
+  <div class="actions-row">
+    <a href="{{ url_for('producto_crear') }}" class="btn btn-amber">+ Agregar Producto</a>
+    <a href="{{ url_for('servicio_crear') }}" class="btn btn-success">+ Agregar Servicio</a>
+    <a href="{{ url_for('cliente_crear') }}" class="btn btn-primary">+ Registrar Cliente</a>
+    <a href="{{ url_for('usuario_crear') }}" class="btn btn-secondary">+ Nuevo Usuario</a>
+  </div>
+</div>
+
+<div class="info-banner">
+  <span>🥫</span>
+  <div>
+    <strong>Tienda Don José</strong> — Sistema de gestión de abarrotes y productos del hogar.
+    Administra tu inventario, clientes y servicios desde aquí.
+  </div>
+</div>
+{% endblock %}
